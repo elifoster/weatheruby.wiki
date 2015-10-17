@@ -182,3 +182,4 @@ Returns a `Hash` containing sub-hashes of hurricane data.
     :gust_speed_kph => 85
   }
 }
+```
