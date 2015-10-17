@@ -180,7 +180,7 @@ A hash containing hashes of information. Sub-hashes are named as their "period",
 ```
 
 ### complex_forecast
-Gets more complicated forecast information for the location.
+Gets more complicated forecast information for the location. Only gets the forecast for the next three days.
 
 #### Arguments
 * `location`: (`String`) The place to get the forecast for.
@@ -190,7 +190,7 @@ A hash containing hashes of information. Sub-hashes are named as their "period",
 
 ``` ruby
 {
-  1=>{
+  0=>{
     :high_f=>67,
     :high_c=>19,
     :low_f=>56,
@@ -223,7 +223,7 @@ A hash containing hashes of information. Sub-hashes are named as their "period",
       :max_temp=>201
     }
   },
-  2=>{
+  1=>{
     :high_f=>61,
     :high_c=>16,
     :low_f=>53,
