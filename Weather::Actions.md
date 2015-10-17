@@ -145,41 +145,116 @@ Returns a `Hash` containing sub-hashes of hurricane data.
     :gust_speed_kts => 160,
     :gust_speed_kph => 295
   },
-  "Typhoon Champi" => {
-    :name => "Champi",
-    :number => "wp201525",
-    :category => "Typhoon",
-    :time => "8:00 AM EDT on October 17, 2015",
-    :wind_speed_mph => 105,
-    :wind_speed_kts => 90,
-    :wind_speed_kph => 165,
-    :gust_speed_mph => 125,
-    :gust_speed_kts => 110,
-    :gust_speed_kph => 205
-  },
-  "Tropical Storm Olaf" => {
-    :name => "Olaf",
-    :number => "ep201519",
-    :category => "Tropical Storm",
-    :time => "11:00 AM EDT on October 17, 2015",
-    :wind_speed_mph => 60,
-    :wind_speed_kts => 50,
-    :wind_speed_kph => 95,
-    :gust_speed_mph => 70,
-    :gust_speed_kts => 60,
-    :gust_speed_kph => 95
-  },
-  "Tropical Cyclone Two" => {
-    :name => "Two",
-    :number => "sp201502",
-    :category => "Tropical Cyclone",
-    :time => "2:00 AM EDT on October 17, 2015",
-    :wind_speed_mph => 40,
-    :wind_speed_kts => 35,
-    :wind_speed_kph => 65,
-    :gust_speed_mph => 50,
-    :gust_speed_kts => 45,
-    :gust_speed_kph => 85
-  }
+# etc
 }
+```
+
+### simple_forecast
+Gets the basic forecast information for the location.
+
+#### Arguments
+* `location`: (`String`) The place to get the forecast for.
+
+#### Return
+A hash containing hashes of information. Sub-hashes are named as their "period", or the day in relation to the current day. For example: 0 is today, 1 is tomorrow, etc. It does not organize itself by weekday. That is what the weekday_name key is for.
+
+``` ruby
+{
+  0 => {
+    :weekday_name => "Saturday",
+    :text => "Overcast. High 67F. Winds light and variable.",
+    :text_metric => "Showers early, then cloudy in the afternoon. High 19C. Winds light and variable. Chance of rain 40%."
+  },
+  1 => {
+    :weekday_name => "Saturday Night",
+    :text => "Cloudy. Low 56F. Winds light and variable.",
+    :text_metric => "Rain showers this evening with overcast skies overnight. Low 13C. Winds light and variable. Chance of rain 40%."
+  },
+  2 => {
+    :weekday_name => "Sunday",
+    :text => "Cloudy with showers. High 61F. Winds light and variable. Chance of rain 50%.",
+    :text_metric => "Cloudy with occasional rain showers. High 16C. Winds light and variable. Chance of rain 60%."
+  },
+# etc
+}
+```
+
+### complex_forecast
+Gets more complicated forecast information for the location.
+
+#### Arguments
+* `location`: (`String`) The place to get the forecast for.
+
+#### Return
+A hash containing hashes of information. Sub-hashes are named as their "period", or the day in relation to the current day. For example: 0 is today, 1 is tomorrow, etc. It does not organize itself by weekday. Unlike simple_forecast, you do not get very many strings in this method.
+
+``` ruby
+{
+  1=>{
+    :high_f=>67,
+    :high_c=>19,
+    :low_f=>56,
+    :low_c=>13,
+    :conditions=>0,
+    :snow=>{
+      :snow_total_in=>0.0,
+      :snow_total_cm=>0.0,
+      :snow_night_in=>0.0,
+      :snow_night_cm=>0.0,
+      :snow_day_in=>0.0,
+      :snow_day_cm=>0.0
+    },
+    :quantative_precipitation=>{
+      :qpf_total_in=>0.0,
+      :qpf_total_cm=>nil,
+      :qpf_night_in=>0.0,
+      :qpf_night_cm=>nil,
+      :qpf_day_in=>0.0,
+      :qpf_day_cm=>nil
+    },
+    :wind=>{
+      :average_mph=>4,
+      :average_kph=>6,
+      :average_dir=>"SSW",
+      :average_temp=>201,
+      :max_mph=>5,
+      :max_kph=>8,
+      :max_dir=>"SSW",
+      :max_temp=>201
+    }
+  },
+  2=>{
+    :high_f=>61,
+    :high_c=>16,
+    :low_f=>53,
+    :low_c=>12,
+    :conditions=>0,
+    :snow=>{
+      :snow_total_in=>0.0,
+      :snow_total_cm=>0.0,
+      :snow_night_in=>0.0,
+      :snow_night_cm=>0.0,
+      :snow_day_in=>0.0,
+      :snow_day_cm=>0.0
+    },
+    :quantative_precipitation=>{
+      :qpf_total_in=>0.11,
+      :qpf_total_cm=>nil,
+      :qpf_night_in=>0.02,
+      :qpf_night_cm=>nil,
+      :qpf_day_in=>0.09,
+      :qpf_day_cm=>nil
+    },
+    :wind=>{
+      :average_mph=>3,
+      :average_kph=>5,
+      :average_dir=>"WSW",
+      :average_temp=>241,
+      :max_mph=>5,
+      :max_kph=>8,
+      :max_dir=>"WSW",
+      :max_temp=>241
+    }
+  },
+# etc.
 ```
