@@ -150,7 +150,7 @@ Returns a `Hash` containing sub-hashes of hurricane data.
 ```
 
 ### simple_forecast
-Gets the basic forecast information for the location.
+Gets the basic forecast information for the location. Only gets the forecast for the next week.
 
 #### Arguments
 * `location`: (`String`) The place to get the forecast for.
@@ -258,3 +258,9 @@ A hash containing hashes of information. Sub-hashes are named as their "period",
   },
 # etc.
 ```
+
+### simple_forecast_20day
+Everything is exactly the same as `simple_forecast`, except that it gets the data for the next twenty days.
+
+### complex_forecast_10day
+Everything is exactly the same as `complex_forecast`, except that it gets the data for the next ten days.
