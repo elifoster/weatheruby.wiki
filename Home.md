@@ -11,3 +11,6 @@ Below is a basic list of method names. Documentation can be seen on their approp
 * `alerts`
 * `moon_phase`
 * `conditions`
+* `record_low`
+* `record_high`
+* `hurricane_data`
